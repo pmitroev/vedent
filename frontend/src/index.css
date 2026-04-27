@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --vd-bg:         #0d1117;
+  --vd-surface:    #161b22;
+  --vd-surface2:   #1c2128;
+  --vd-border:     #30363d;
+  --vd-border-dim: #21262d;
+  --vd-teal:       #2bab96;
+  --vd-teal-bg:    #0a1f1c;
+  --vd-teal-bdr:   #1d5c50;
+  --vd-text:       #e6edf3;
+  --vd-text2:      #8b949e;
+  --vd-text3:      #484f58;
+  --vd-green:      #3fb950;
+  --vd-green-bg:   #0d1f12;
+  --vd-red:        #f85149;
+  --vd-red-bg:     #1f0d0d;
+  --vd-amber:      #d29922;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--vd-bg);
+  color: var(--vd-text);
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--vd-border); border-radius: 2px; }
+
+/* Dark theme form inputs */
+input[type="date"],
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+textarea,
+select {
+  background-color: var(--vd-surface2);
+  border-color: var(--vd-border);
+  color: var(--vd-text);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--vd-text3);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
