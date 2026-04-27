@@ -24,7 +24,7 @@ function App() {
   return (
     <AuthProvider>
       <Router>
-        <div className="min-h-screen text-gray-100 bg-gray-900 dark">
+        <div className="min-h-screen dark" style={{ background: 'var(--vd-bg)', color: 'var(--vd-text)' }}>
           <Toaster 
             position="top-right" 
             richColors 
