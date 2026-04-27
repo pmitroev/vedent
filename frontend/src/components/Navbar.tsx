@@ -5,7 +5,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useTranslation } from 'react-i18next';
 
 const ToothIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor" style={{ transform: 'scaleY(-1)' }}>
     <path d="M12 2C9.5 2 7.5 3.5 7 5.5C6.5 7.5 6 9 5.5 11C5 13 4.5 15.5 5 17.5C5.5 19.5 6.5 21 8 21.5C9.5 22 10.5 21 11 19C11.5 17 11.5 15 12 15C12.5 15 12.5 17 13 19C13.5 21 14.5 22 16 21.5C17.5 21 18.5 19.5 19 17.5C19.5 15.5 19 13 18.5 11C18 9 17.5 7.5 17 5.5C16.5 3.5 14.5 2 12 2Z" />
   </svg>
 );
@@ -107,7 +107,7 @@ const Navbar: React.FC = React.memo(() => {
 
             <button
               onClick={toggleTheme}
-              title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={isDark ? t('navbar.switchToLight') : t('navbar.switchToDark')}
               style={{ display: 'flex', alignItems: 'center', gap: 6, border: '1px solid var(--vd-border)', color: 'var(--vd-text2)', fontSize: 12, fontWeight: 500, borderRadius: 7, padding: '5px 11px', background: 'var(--vd-surface)', cursor: 'pointer', marginLeft: 8, transition: 'all .2s' }}
             >
               <span style={{ color: 'var(--vd-teal)', display: 'flex' }}>
@@ -170,7 +170,7 @@ const Navbar: React.FC = React.memo(() => {
               )}
               <button onClick={() => { toggleTheme(); setMobileMenuOpen(false); }} className="px-3 py-2 text-sm text-left rounded-md" style={{ color: 'var(--vd-text2)', display: 'flex', alignItems: 'center', gap: 6 }}>
                 <span style={{ color: 'var(--vd-teal)', display: 'flex' }}>{isDark ? <SunIcon /> : <MoonIcon />}</span>
-                {isDark ? 'Light mode' : 'Dark mode'}
+                {isDark ? t('navbar.lightMode') : t('navbar.darkMode')}
               </button>
               <button onClick={() => { toggleLanguage(); setMobileMenuOpen(false); }} className="px-3 py-2 text-sm text-left rounded-md" style={{ color: 'var(--vd-text3)' }}>
                 {i18n.language === 'bg' ? '🇬🇧 English' : '🇧🇬 Български'}

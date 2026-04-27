@@ -9,7 +9,11 @@
     "signUp": "Регистрация",
     "dentist": "Зъболекар",
     "logout": "Изход",
-    "hi": "Здравей"
+    "hi": "Здравей",
+    "switchToLight": "Светъл режим",
+    "switchToDark": "Тъмен режим",
+    "lightMode": "Светъл режим",
+    "darkMode": "Тъмен режим"
   },
   "home": {
     "heroTitle1": "Вашата усмивка заслужава",
@@ -38,7 +42,13 @@
     "schedule": "График",
     "appointmentsCount": "часа",
     "todaysAppointments": "Днешни часове",
-    "viewAllAppointments": "Виж всички часове →"
+    "viewAllAppointments": "Виж всички часове →",
+    "dentalPractice": "Дентална практика Vedent",
+    "trustStarsLabel": "200+ отзива",
+    "trustExpValue": "20+ г.",
+    "trustExpLabel": "опит",
+    "trustSlotValue": "В същия ден",
+    "trustSlotLabel": "налични слотове"
   },
   "booking": {
     "backToHome": "Обратно към начало",
@@ -58,7 +68,11 @@
     "successMessage": "Вашият час беше успешно насрочен. Ще се видим скоро!",
     "viewMyAppointments": "Виж моите часове",
     "selectDateAndTime": "Моля, изберете дата и час",
-    "bookingError": "Грешка при запазване на час. Моля, опитайте отново."
+    "bookingError": "Грешка при запазване на час. Моля, опитайте отново.",
+    "date": "Дата",
+    "time": "Час",
+    "selected": "Избран",
+    "booked": "Заето"
   },
   "login": {
     "welcomeBack": "Добре дошли отново",
@@ -68,7 +82,9 @@
     "signIn": "Вход",
     "signingIn": "Влизане...",
     "noAccount": "Нямате акаунт?",
-    "signUp": "Регистрирайте се"
+    "signUp": "Регистрирайте се",
+    "failed": "Неуспешен вход. Моля, опитайте отново.",
+    "or": "или"
   },
   "register": {
     "createAccount": "Създайте акаунт",
@@ -85,7 +101,11 @@
     "signIn": "Влезте",
     "passwordShort": "Паролата трябва да бъде поне 6 символа",
     "passwordsDoNotMatch": "Паролите не съвпадат",
-    "failedToRegister": "Неуспешна регистрация. Моля, опитайте отново."
+    "failedToRegister": "Неуспешна регистрация. Моля, опитайте отново.",
+    "strengthWeak": "Слаба",
+    "strengthFair": "Задоволителна",
+    "strengthGood": "Добра",
+    "strengthStrong": "Силна"
   },
   "adminLogin": {
     "dentistPortal": "Портал за зъболекари",
@@ -94,7 +114,8 @@
     "password": "Парола",
     "signInToDashboardBtn": "Вход в таблото",
     "signingIn": "Влизане...",
-    "backToHome": "← Обратно към начало"
+    "backToHome": "← Обратно към начало",
+    "failed": "Неуспешен вход. Моля, опитайте отново."
   },
   "profile": {
     "backToHome": "Обратно към начало",
@@ -117,7 +138,11 @@
     "cancelAppointment": "Откажи час",
     "cancelDeadlinePassed": "Не може да се откаже по-малко от 24ч преди",
     "cancelSuccess": "Часът беше успешно отказан",
-    "cancelError": "Неуспешно отказване на час"
+    "cancelError": "Неуспешно отказване на час",
+    "nextAppointment": "Следващ час",
+    "statusScheduled": "Насрочен",
+    "statusCompleted": "Завършен",
+    "statusCancelled": "Отказан"
   },
   "admin": {
     "appointments": "Часове",
@@ -136,14 +161,18 @@
     "updateError": "Грешка при обновяване на статуса",
     "completedSuccess": "Часът е маркиран като завършен",
     "cancelledSuccess": "Часът е отказан",
-    "scheduled": "насрочен",
-    "completed": "завършен",
-    "cancelled": "отказан",
+    "scheduled": "Насрочен",
+    "completed": "Завършен",
+    "cancelled": "Отказан",
     "noPatientsFound": "Няма намерени пациенти",
     "noPatientsDescription": "Няма пациенти, отговарящи на търсенето.",
     "searchPatients": "Търси пациенти...",
     "searchAppointments": "Търси по име, имейл, телефон или причина...",
-    "searchResults": "{{count}} час(а) намерени"
+    "searchResults": "{{count}} час(а) намерени",
+    "registered": "регистрирани",
+    "total": "общо",
+    "active": "активни",
+    "view": "преглед"
   },
   "patientDetails": {
     "backToAppointments": "← Обратно към часовете",
@@ -166,7 +195,10 @@
     "noDentistNotes": "Все още няма бележки на зъболекаря",
     "editNotes": "Редактирай бележки",
     "appointmentDentistNotesPlaceholder": "Частни бележки за този час...",
-    "appointmentPublicNotesPlaceholder": "Бележки, видими за пациента..."
+    "appointmentPublicNotesPlaceholder": "Бележки, видими за пациента...",
+    "visits": "посещения",
+    "upcoming": "предстоящи",
+    "patientId": "Пациентски ID"
   },
   "common": {
     "loading": "Зареждане...",

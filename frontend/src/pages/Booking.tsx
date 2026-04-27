@@ -199,11 +199,11 @@ const Booking: React.FC = () => {
                   <div style={{ display: 'flex', gap: 16, marginTop: 10 }}>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11, color: 'var(--vd-text3)' }}>
                       <span style={{ width: 10, height: 10, borderRadius: 3, background: 'var(--vd-teal-bg)', border: '1.5px solid var(--vd-teal)', display: 'inline-block' }} />
-                      Selected
+                      {t('booking.selected')}
                     </span>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11, color: 'var(--vd-text3)' }}>
                       <span style={{ width: 10, height: 10, borderRadius: 3, border: '1px dashed var(--vd-border)', display: 'inline-block' }} />
-                      Booked
+                      {t('booking.booked')}
                     </span>
                   </div>
                 </>
@@ -229,8 +229,8 @@ const Booking: React.FC = () => {
           {selectedDate && selectedSlot && (
             <div style={{ background: 'var(--vd-surface)', border: '1px solid var(--vd-border)', borderRadius: 8, padding: '13px 16px', marginBottom: 16 }}>
               {[
-                [t('booking.date', 'Date'), formatDisplayDate(selectedDate), 'var(--vd-text)', false],
-                [t('booking.time', 'Time'), selectedSlot, 'var(--vd-teal)', true],
+                [t('booking.date'), formatDisplayDate(selectedDate), 'var(--vd-text)', false],
+                [t('booking.time'), selectedSlot, 'var(--vd-teal)', true],
               ].map(([label, value, color, mono]) => (
                 <div key={String(label)} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '4px 0' }}>
                   <span style={{ fontSize: 13, color: 'var(--vd-text2)' }}>{label}</span>

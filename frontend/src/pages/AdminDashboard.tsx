@@ -158,9 +158,9 @@ const AdminDashboard: React.FC = () => {
       {/* Stats row */}
       <div style={{ display: 'flex', borderBottom: '1px solid var(--vd-border)', flexShrink: 0 }}>
         {[
-          { n: stats.scheduled, label: t('admin.scheduled', 'Scheduled'), color: 'var(--vd-teal)' },
-          { n: stats.completed, label: t('admin.completed', 'Completed'), color: 'var(--vd-green)' },
-          { n: stats.cancelled, label: t('admin.cancelled', 'Cancelled'), color: 'var(--vd-red)' },
+          { n: stats.scheduled, label: t('admin.scheduled'), color: 'var(--vd-teal)' },
+          { n: stats.completed, label: t('admin.completed'), color: 'var(--vd-green)' },
+          { n: stats.cancelled, label: t('admin.cancelled'), color: 'var(--vd-red)' },
         ].map(({ n, label, color }, i) => (
           <div key={i} style={{ flex: 1, padding: '10px 0', textAlign: 'center', borderRight: i < 2 ? '1px solid var(--vd-border-dim)' : 'none' }}>
             <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 22, fontWeight: 700, color, lineHeight: 1 }}>{n}</div>
@@ -255,7 +255,7 @@ const AdminDashboard: React.FC = () => {
                   )}
                   {isDone && (
                     <span style={{ display: 'inline-flex', alignItems: 'center', padding: '2px 10px', background: 'var(--vd-green-bg)', color: 'var(--vd-green)', border: '1px solid rgba(63,185,80,0.3)', borderRadius: 20, fontSize: 10, fontWeight: 500 }}>
-                      Done
+                      {t('admin.completed')}
                     </span>
                   )}
                 </div>

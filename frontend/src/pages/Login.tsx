@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { useTranslation } from 'react-i18next';
 
 const ToothIcon: React.FC = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style={{ transform: 'scaleY(-1)' }}>
     <path d="M12 2C9.5 2 7.5 3.5 7 5.5C6.5 7.5 6 9 5.5 11C5 13 4.5 15.5 5 17.5C5.5 19.5 6.5 21 8 21.5C9.5 22 10.5 21 11 19C11.5 17 11.5 15 12 15C12.5 15 12.5 17 13 19C13.5 21 14.5 22 16 21.5C17.5 21 18.5 19.5 19 17.5C19.5 15.5 19 13 18.5 11C18 9 17.5 7.5 17 5.5C16.5 3.5 14.5 2 12 2Z" />
   </svg>
 );
@@ -43,7 +43,7 @@ const Login: React.FC = () => {
       const userData = storedUser ? JSON.parse(storedUser) : null;
       navigate(userData?.role === 'admin' ? '/' : '/booking');
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Failed to login. Please try again.');
+      setError(err.response?.data?.message || t('login.failed'));
     } finally {
       setLoading(false);
     }
@@ -162,7 +162,7 @@ const Login: React.FC = () => {
           {/* Divider */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '2px 0' }}>
             <div style={{ flex: 1, height: 1, background: 'var(--vd-border-dim)' }} />
-            <span style={{ fontSize: 11, color: 'var(--vd-text3)' }}>or</span>
+            <span style={{ fontSize: 11, color: 'var(--vd-text3)' }}>{t('login.or')}</span>
             <div style={{ flex: 1, height: 1, background: 'var(--vd-border-dim)' }} />
           </div>
 

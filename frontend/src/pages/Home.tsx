@@ -63,7 +63,7 @@ const Home: React.FC = () => {
   if (isAdmin) {
     return (
       <div className="min-h-screen pt-16" style={{ background: 'var(--vd-bg)' }}>
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="max-w-5xl px-4 py-8 mx-auto sm:px-6 lg:px-8">
 
           {/* Next appointment */}
           <div style={{ background: 'var(--vd-surface)', border: '1px solid var(--vd-border)', borderRadius: 12 }} className="p-6 mb-6">
@@ -71,7 +71,7 @@ const Home: React.FC = () => {
               {isShowingToday ? t('home.nextAppointment') : `${t('home.firstOn')} ${getWeekday(targetDate, 'short')}`}
             </p>
             {loading ? (
-              <div className="animate-pulse h-10 rounded" style={{ background: 'var(--vd-surface2)' }} />
+              <div className="h-10 rounded animate-pulse" style={{ background: 'var(--vd-surface2)' }} />
             ) : nextAppointment ? (
               <div>
                 <p style={{ fontFamily: "'DM Mono', monospace", fontSize: 24, fontWeight: 700, color: 'var(--vd-teal)' }}>{nextAppointment.timeSlot}</p>
@@ -86,7 +86,7 @@ const Home: React.FC = () => {
           </div>
 
           {/* Stats + CTA */}
-          <div style={{ background: 'var(--vd-teal-bg)', border: '1.5px solid var(--vd-teal-bdr)', borderRadius: 12 }} className="p-6 mb-6 flex items-center justify-between gap-4">
+          <div style={{ background: 'var(--vd-teal-bg)', border: '1.5px solid var(--vd-teal-bdr)', borderRadius: 12 }} className="flex items-center justify-between gap-4 p-6 mb-6">
             <div>
               <p style={{ fontSize: 12, color: 'var(--vd-text2)', marginBottom: 4 }}>
                 {isShowingToday ? t('home.todaysSchedule') : `${getWeekday(targetDate)} — ${t('home.schedule')}`}
@@ -141,7 +141,7 @@ const Home: React.FC = () => {
       {/* Hero */}
       <section style={{ padding: '36px 24px 28px', borderBottom: '1px solid var(--vd-border-dim)', maxWidth: 640, margin: '0 auto' }}>
         <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 9, color: 'var(--vd-teal)', letterSpacing: '2.5px', textTransform: 'uppercase', marginBottom: 14 }}>
-          — {t('home.dentalPractice', 'Dental Practice')}
+          — {t('home.dentalPractice')}
         </div>
         <h1 style={{ fontSize: 'clamp(28px, 5vw, 40px)', fontWeight: 700, color: 'var(--vd-text)', lineHeight: 1.05, letterSpacing: '-0.6px', marginBottom: 14 }}>
           {t('home.heroTitle1')}<br />
@@ -156,10 +156,6 @@ const Home: React.FC = () => {
             style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'var(--vd-teal)', color: '#fff', border: 'none', borderRadius: 6, padding: '11px 20px', fontSize: 14, fontWeight: 600, cursor: 'pointer' }}>
             <CalendarIcon /> {t('home.bookAppointment')}
           </button>
-          <button
-            style={{ background: 'transparent', color: 'var(--vd-text2)', border: '1px solid var(--vd-border)', borderRadius: 6, padding: '11px 18px', fontSize: 14, cursor: 'pointer' }}>
-            {t('home.learnMore', 'Learn more')}
-          </button>
         </div>
 
         {!isAuthenticated && (
@@ -171,7 +167,11 @@ const Home: React.FC = () => {
 
         {/* Trust signals */}
         <div style={{ display: 'flex', marginTop: 24, paddingTop: 16, borderTop: '1px solid var(--vd-border-dim)' }}>
-          {[['★★★★★', '200+ reviews'], ['10 yrs', 'experience'], ['Same-day', 'slots available']].map(([v, l], i) => (
+          {[
+            ['★★★★★', t('home.trustStarsLabel')],
+            [t('home.trustExpValue'), t('home.trustExpLabel')],
+            [t('home.trustSlotValue'), t('home.trustSlotLabel')],
+          ].map(([v, l], i) => (
             <div key={i} style={{ flex: 1, borderRight: i < 2 ? '1px solid var(--vd-border-dim)' : 'none', paddingLeft: i > 0 ? 16 : 0, paddingRight: 16 }}>
               <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--vd-text)' }}>{v}</div>
               <div style={{ fontSize: 11, color: 'var(--vd-text3)', marginTop: 2 }}>{l}</div>

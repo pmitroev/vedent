@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { useTranslation } from 'react-i18next';
 
 const ToothIcon: React.FC = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style={{ transform: 'scaleY(-1)' }}>
     <path d="M12 2C9.5 2 7.5 3.5 7 5.5C6.5 7.5 6 9 5.5 11C5 13 4.5 15.5 5 17.5C5.5 19.5 6.5 21 8 21.5C9.5 22 10.5 21 11 19C11.5 17 11.5 15 12 15C12.5 15 12.5 17 13 19C13.5 21 14.5 22 16 21.5C17.5 21 18.5 19.5 19 17.5C19.5 15.5 19 13 18.5 11C18 9 17.5 7.5 17 5.5C16.5 3.5 14.5 2 12 2Z" />
   </svg>
 );
@@ -74,7 +74,12 @@ const Register: React.FC = () => {
     const hasUpper = /[A-Z]/.test(pw);
     const hasNum = /[0-9]/.test(pw);
     const strength = [hasLen, hasUpper, hasNum].filter(Boolean).length;
-    const strengthLabel = ['Weak', 'Fair', 'Good', 'Strong'][strength] as string;
+    const strengthLabel = [
+      t('register.strengthWeak'),
+      t('register.strengthFair'),
+      t('register.strengthGood'),
+      t('register.strengthStrong'),
+    ][strength];
     const strengthColor = ['var(--vd-red)', 'var(--vd-amber)', 'var(--vd-amber)', 'var(--vd-green)'][strength];
     return {
       email: emailRegex.test(formData.email),
@@ -87,7 +92,7 @@ const Register: React.FC = () => {
       strengthLabel,
       strengthColor,
     };
-  }, [formData]);
+  }, [formData, t]);
 
   const isFormValid = useMemo(() =>
     formData.firstName.trim() !== '' &&

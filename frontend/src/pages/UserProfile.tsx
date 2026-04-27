@@ -146,7 +146,7 @@ const UserProfile: React.FC = () => {
         {nextAppt && (
           <div style={{ border: '1.5px solid var(--vd-teal-bdr)', borderRadius: 10, padding: '16px 18px', marginBottom: 24, background: 'var(--vd-teal-bg)' }}>
             <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 9, color: 'var(--vd-teal)', letterSpacing: '2.5px', textTransform: 'uppercase', marginBottom: 12 }}>
-              {t('profile.nextAppointment', 'Next appointment')}
+              {t('profile.nextAppointment')}
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 }}>
               <div>
@@ -156,7 +156,7 @@ const UserProfile: React.FC = () => {
                 <div style={{ fontSize: 13, color: 'var(--vd-text2)', marginTop: 4 }}>{nextAppt.reason}</div>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'flex-end', flexShrink: 0 }}>
-                <Badge label="Scheduled" color="var(--vd-teal)" bg="rgba(43,171,150,0.1)" borderColor="rgba(43,171,150,0.3)" />
+                <Badge label={t('profile.statusScheduled')} color="var(--vd-teal)" bg="rgba(43,171,150,0.1)" borderColor="rgba(43,171,150,0.3)" />
                 {nextAppt.status === 'scheduled' && canCancel(nextAppt.date) && (
                   <button onClick={() => handleCancelClick(nextAppt._id)} disabled={cancelling}
                     style={{ background: 'none', border: '1px solid rgba(248,81,73,0.4)', borderRadius: 5, color: 'var(--vd-red)', fontSize: 11, padding: '4px 12px', cursor: 'pointer' }}>
@@ -184,7 +184,7 @@ const UserProfile: React.FC = () => {
                       <div style={{ fontSize: 12, color: 'var(--vd-text2)', marginTop: 1 }}>{apt.reason}</div>
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6 }}>
-                      <Badge label="Scheduled" color="var(--vd-teal)" bg="rgba(43,171,150,0.1)" borderColor="rgba(43,171,150,0.3)" />
+                      <Badge label={t('profile.statusScheduled')} color="var(--vd-teal)" bg="rgba(43,171,150,0.1)" borderColor="rgba(43,171,150,0.3)" />
                       {apt.status === 'scheduled' && canCancel(apt.date) && (
                         <button onClick={() => handleCancelClick(apt._id)} disabled={cancelling}
                           style={{ background: 'none', border: '1px solid rgba(248,81,73,0.3)', borderRadius: 4, color: 'var(--vd-red)', fontSize: 10, padding: '2px 8px', cursor: 'pointer' }}>
@@ -226,10 +226,10 @@ const UserProfile: React.FC = () => {
                       <span style={{ fontSize: 13, color: 'var(--vd-text3)', marginLeft: 8 }}>— {apt.reason}</span>
                     </div>
                     {apt.status === 'completed' && (
-                      <Badge label="Completed" color="var(--vd-green)" bg="var(--vd-green-bg)" borderColor="rgba(63,185,80,0.3)" />
+                      <Badge label={t('profile.statusCompleted')} color="var(--vd-green)" bg="var(--vd-green-bg)" borderColor="rgba(63,185,80,0.3)" />
                     )}
                     {apt.status === 'cancelled' && (
-                      <Badge label="Cancelled" color="var(--vd-red)" bg="var(--vd-red-bg)" borderColor="rgba(248,81,73,0.3)" />
+                      <Badge label={t('profile.statusCancelled')} color="var(--vd-red)" bg="var(--vd-red-bg)" borderColor="rgba(248,81,73,0.3)" />
                     )}
                   </div>
                   {i < pastAppointments.length - 1 && <Divider />}

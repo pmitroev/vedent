@@ -9,7 +9,11 @@
     "signUp": "Sign Up",
     "dentist": "Dentist",
     "logout": "Logout",
-    "hi": "Hi"
+    "hi": "Hi",
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode",
+    "lightMode": "Light mode",
+    "darkMode": "Dark mode"
   },
   "home": {
     "heroTitle1": "Your Smile Deserves",
@@ -38,7 +42,13 @@
     "schedule": "Schedule",
     "appointmentsCount": "appointments",
     "todaysAppointments": "Today's Appointments",
-    "viewAllAppointments": "View all appointments →"
+    "viewAllAppointments": "View all appointments →",
+    "dentalPractice": "Dental Practice Vedent",
+    "trustStarsLabel": "200+ reviews",
+    "trustExpValue": "20+ yrs",
+    "trustExpLabel": "experience",
+    "trustSlotValue": "Same-day",
+    "trustSlotLabel": "slots available"
   },
   "booking": {
     "backToHome": "Back to Home",
@@ -58,7 +68,11 @@
     "successMessage": "Your appointment has been successfully scheduled. We'll see you soon!",
     "viewMyAppointments": "View My Appointments",
     "selectDateAndTime": "Please select a date and time slot",
-    "bookingError": "Error booking appointment. Please try again."
+    "bookingError": "Error booking appointment. Please try again.",
+    "date": "Date",
+    "time": "Time",
+    "selected": "Selected",
+    "booked": "Booked"
   },
   "login": {
     "welcomeBack": "Welcome Back",
@@ -68,7 +82,9 @@
     "signIn": "Sign In",
     "signingIn": "Signing in...",
     "noAccount": "Don't have an account?",
-    "signUp": "Sign up"
+    "signUp": "Sign up",
+    "failed": "Failed to login. Please try again.",
+    "or": "or"
   },
   "register": {
     "createAccount": "Create Account",
@@ -85,7 +101,11 @@
     "signIn": "Sign in",
     "passwordShort": "Password must be at least 6 characters",
     "passwordsDoNotMatch": "Passwords do not match",
-    "failedToRegister": "Failed to register. Please try again."
+    "failedToRegister": "Failed to register. Please try again.",
+    "strengthWeak": "Weak",
+    "strengthFair": "Fair",
+    "strengthGood": "Good",
+    "strengthStrong": "Strong"
   },
   "adminLogin": {
     "dentistPortal": "Dentist Portal",
@@ -94,7 +114,8 @@
     "password": "Password",
     "signInToDashboardBtn": "Sign In to Dashboard",
     "signingIn": "Signing in...",
-    "backToHome": "← Back to Home"
+    "backToHome": "← Back to Home",
+    "failed": "Failed to login. Please try again."
   },
   "profile": {
     "backToHome": "Back to Home",
@@ -117,7 +138,11 @@
     "cancelAppointment": "Cancel Appointment",
     "cancelDeadlinePassed": "Cannot cancel less than 24h before",
     "cancelSuccess": "Appointment cancelled successfully",
-    "cancelError": "Failed to cancel appointment"
+    "cancelError": "Failed to cancel appointment",
+    "nextAppointment": "Next appointment",
+    "statusScheduled": "Scheduled",
+    "statusCompleted": "Completed",
+    "statusCancelled": "Cancelled"
   },
   "admin": {
     "appointments": "Appointments",
@@ -136,14 +161,18 @@
     "updateError": "Error updating appointment status",
     "completedSuccess": "Appointment marked as completed",
     "cancelledSuccess": "Appointment cancelled",
-    "scheduled": "scheduled",
-    "completed": "completed",
-    "cancelled": "cancelled",
+    "scheduled": "Scheduled",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
     "noPatientsFound": "No patients found",
     "noPatientsDescription": "No patients match your search criteria.",
     "searchPatients": "Search patients...",
     "searchAppointments": "Search by name, email, phone, or reason...",
-    "searchResults": "{{count}} appointment(s) found"
+    "searchResults": "{{count}} appointment(s) found",
+    "registered": "registered",
+    "total": "total",
+    "active": "active",
+    "view": "view"
   },
   "patientDetails": {
     "backToAppointments": "← Back to Appointments",
@@ -166,7 +195,10 @@
     "noDentistNotes": "No dentist notes yet",
     "editNotes": "Edit Notes",
     "appointmentDentistNotesPlaceholder": "Private notes about this appointment...",
-    "appointmentPublicNotesPlaceholder": "Notes visible to the patient..."
+    "appointmentPublicNotesPlaceholder": "Notes visible to the patient...",
+    "visits": "visits",
+    "upcoming": "upcoming",
+    "patientId": "Patient ID"
   },
   "common": {
     "loading": "Loading...",

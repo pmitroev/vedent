@@ -32,7 +32,7 @@ const AdminLogin: React.FC = () => {
       await login(email, password);
       navigate('/admin');
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Failed to login. Please try again.');
+      setError(err.response?.data?.message || t('adminLogin.failed'));
     } finally {
       setLoading(false);
     }

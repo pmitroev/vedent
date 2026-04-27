@@ -239,8 +239,8 @@ const PatientDetails: React.FC = () => {
           {/* Stats chips */}
           <div className="flex gap-1.5 flex-shrink-0">
             {([
-              [String(appointments.length), t('patientDetails.visits', 'visits'), 'var(--vd-text)'],
-              [String(upcomingCount),        t('patientDetails.upcoming', 'upcoming'), 'var(--vd-teal)'],
+              [String(appointments.length), t('patientDetails.visits'), 'var(--vd-text)'],
+              [String(upcomingCount),        t('patientDetails.upcoming'), 'var(--vd-teal)'],
             ] as [string, string, string][]).map(([n, l, c]) => (
               <div
                 key={l}
@@ -348,7 +348,7 @@ const PatientDetails: React.FC = () => {
                       className="flex-shrink-0 px-2 py-0.5 rounded-full text-[10px] font-medium"
                       style={{ background: st.bg, border: `1px solid ${st.border}`, color: st.color }}
                     >
-                      {a.status}
+                      {t(`admin.${a.status}`, a.status)}
                     </div>
                     {/* Action buttons */}
                     <div className="flex items-center gap-1 flex-shrink-0">
@@ -574,7 +574,7 @@ const PatientDetails: React.FC = () => {
               [t('patientDetails.name', 'Full name'),      `${patient.firstName} ${patient.lastName}`],
               [t('patientDetails.email', 'Email address'),  patient.email],
               [t('patientDetails.phone', 'Phone number'),   patient.phone],
-              ['Patient ID',                                `#${patient._id.slice(-6).toUpperCase()}`],
+              [t('patientDetails.patientId'),               `#${patient._id.slice(-6).toUpperCase()}`],
             ] as [string, string][]).map(([label, value]) => (
               <div
                 key={label}

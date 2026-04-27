@@ -239,7 +239,7 @@ const AllPatients: React.FC = () => {
                       transition: 'color 0.1s',
                     }}
                   >
-                    view →
+                    {t('admin.view')} →
                   </span>
                 </div>
               </Link>
