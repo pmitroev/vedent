@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { useTranslation } from 'react-i18next';
 
 const ToothIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
@@ -9,8 +10,22 @@ const ToothIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) 
   </svg>
 );
 
+const SunIcon = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+  </svg>
+);
+
+const MoonIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+  </svg>
+);
+
 const Navbar: React.FC = React.memo(() => {
   const { isAuthenticated, isAdmin, user, logout } = useAuth();
+  const { isDark, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -70,7 +85,7 @@ const Navbar: React.FC = React.memo(() => {
                     <Link to="/admin/patients" className={navLink} style={inactiveStyle}>{t('navbar.patients')}</Link>
                   </>
                 )}
-                <div className="flex items-center gap-3 ml-4 pl-4" style={{ borderLeft: '1px solid var(--vd-border)' }}>
+                <div className="flex items-center gap-3 pl-4 ml-4" style={{ borderLeft: '1px solid var(--vd-border)' }}>
                   <span style={{ fontSize: 13, color: 'var(--vd-text2)' }}>
                     {t('navbar.hi')}, {isAdmin ? 'Dr. ' : ''}{user?.lastName}
                   </span>
@@ -90,8 +105,19 @@ const Navbar: React.FC = React.memo(() => {
               </>
             )}
 
+            <button
+              onClick={toggleTheme}
+              title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              style={{ display: 'flex', alignItems: 'center', gap: 6, border: '1px solid var(--vd-border)', color: 'var(--vd-text2)', fontSize: 12, fontWeight: 500, borderRadius: 7, padding: '5px 11px', background: 'var(--vd-surface)', cursor: 'pointer', marginLeft: 8, transition: 'all .2s' }}
+            >
+              <span style={{ color: 'var(--vd-teal)', display: 'flex' }}>
+                {isDark ? <SunIcon /> : <MoonIcon />}
+              </span>
+        
+            </button>
+
             <button onClick={toggleLanguage}
-              style={{ border: '1px solid var(--vd-border)', color: 'var(--vd-text3)', fontSize: 11, borderRadius: 5, padding: '3px 8px', background: 'none', cursor: 'pointer', marginLeft: 8 }}>
+              style={{ border: '1px solid var(--vd-border)', color: 'var(--vd-text3)', fontSize: 11, borderRadius: 5, padding: '3px 8px', background: 'none', cursor: 'pointer', marginLeft: 4 }}>
               {i18n.language === 'bg' ? 'EN' : 'BG'}
             </button>
           </div>
@@ -111,7 +137,7 @@ const Navbar: React.FC = React.memo(() => {
         {/* Mobile menu */}
         {mobileMenuOpen && (
           <div className="pb-4 md:hidden" style={{ borderTop: '1px solid var(--vd-border)' }}>
-            <div className="flex flex-col pt-3 gap-1">
+            <div className="flex flex-col gap-1 pt-3">
               {isAdmin && (
                 <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, color: 'var(--vd-teal)', padding: '6px 12px' }}>
                   {formatTime(currentTime)}
@@ -142,6 +168,10 @@ const Navbar: React.FC = React.memo(() => {
                   <Link to="/register" className="px-3 py-2 text-sm rounded-md" style={inactiveStyle} onClick={() => setMobileMenuOpen(false)}>{t('navbar.signUp')}</Link>
                 </>
               )}
+              <button onClick={() => { toggleTheme(); setMobileMenuOpen(false); }} className="px-3 py-2 text-sm text-left rounded-md" style={{ color: 'var(--vd-text2)', display: 'flex', alignItems: 'center', gap: 6 }}>
+                <span style={{ color: 'var(--vd-teal)', display: 'flex' }}>{isDark ? <SunIcon /> : <MoonIcon />}</span>
+                {isDark ? 'Light mode' : 'Dark mode'}
+              </button>
               <button onClick={() => { toggleLanguage(); setMobileMenuOpen(false); }} className="px-3 py-2 text-sm text-left rounded-md" style={{ color: 'var(--vd-text3)' }}>
                 {i18n.language === 'bg' ? '🇬🇧 English' : '🇧🇬 Български'}
               </button>

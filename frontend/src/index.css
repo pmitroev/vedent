@@ -2,6 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── Dark theme (default) ──────────────────────────────────────────────────── */
 :root {
   --vd-bg:         #0d1117;
   --vd-surface:    #161b22;
@@ -21,6 +22,26 @@
   --vd-amber:      #d29922;
 }
 
+/* ── Light theme ────────────────────────────────────────────────────────────── */
+[data-theme="light"] {
+  --vd-bg:         #f4f6f9;
+  --vd-surface:    #ffffff;
+  --vd-surface2:   #eef1f5;
+  --vd-border:     #d0d7de;
+  --vd-border-dim: #e5e9ed;
+  --vd-teal:       #1a9480;
+  --vd-teal-bg:    #e6f7f3;
+  --vd-teal-bdr:   #9dd0c8;
+  --vd-text:       #1a1f26;
+  --vd-text2:      #57606a;
+  --vd-text3:      #a0aab4;
+  --vd-green:      #1a7f37;
+  --vd-green-bg:   #dafbe1;
+  --vd-red:        #cf222e;
+  --vd-red-bg:     #ffebe9;
+  --vd-amber:      #9a6700;
+}
+
 html {
   scrollbar-gutter: stable;
 }
@@ -32,13 +53,13 @@ body {
   -moz-osx-font-smoothing: grayscale;
   background-color: var(--vd-bg);
   color: var(--vd-text);
+  transition: background-color 0.25s, color 0.25s;
 }
 
 ::-webkit-scrollbar { width: 4px; height: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--vd-border); border-radius: 2px; }
 
-/* Dark theme form inputs */
 input[type="date"],
 input[type="text"],
 input[type="email"],
@@ -58,4 +79,8 @@ textarea::placeholder {
 
 input[type="date"]::-webkit-calendar-picker-indicator {
   filter: invert(1);
+}
+
+[data-theme="light"] input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: none;
 }
