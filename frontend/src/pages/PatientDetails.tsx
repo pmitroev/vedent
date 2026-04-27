@@ -138,11 +138,6 @@ const PatientDetails: React.FC = () => {
     }
   };
 
-  const handleStartEditAppointmentNotes = (appointment: Appointment) => {
-    setEditingAppointmentId(appointment._id);
-    setAppointmentDentistNotes(appointment.dentistNotes || '');
-  };
-
   const handleSaveAppointmentNotes = async (appointmentId: string) => {
     try {
       setSavingAppointmentNotes(true);
